@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Космически пумпал – милисекундни пулсари</title>
+<style>
+body { margin:0; font-family: system-ui, sans-serif; background:#fff; color:#111; line-height:1.8; }
+body.dark { background:#0f1115; color:#e7e7ea; }
+.container { max-width:760px; margin:0 auto; padding:20px; }
+h1 { font-size:28px; }
+.toolbar { margin:16px 0; display:flex; gap:8px; flex-wrap:wrap; }
+button { padding:8px 12px; border-radius:999px; border:1px solid #ccc; cursor:pointer; background:#e9eaee; color:#111; }
+button.active { outline:2px solid #2e6ff2; }
+button:focus { outline:none; }
+section { margin-bottom:18px; }
+.hidden { display:none; }
+a { color:#2e6ff2; text-decoration:none; }
+iframe { width:100%; height:360px; border:none; border-radius:12px; margin:12px 0; }
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🚀 Космически пумпал – мистерията на милисекундните пулсари</h1>
+
+<div class="toolbar">
+<button data-lang="bg" class="active">BG</button>
+<button data-lang="ua">UA</button>
+<button id="themeToggle">Тъмно/Светло</button>
+<button id="copyBtn">Копирай текста</button>
+</div>
+
+<!-- Видео: замени src с твоя YouTube линк -->
+<iframe src="https://www.youtube.com/embed/P-Y3hpL68Zc?si=LGYUtC24B1TegScH" allowfullscreen></iframe>
+
+<section id="content-bg">
+<p>В далечните дълбини на Вселената съществуват неутронни звезди – изключително плътни обекти, останали след взрива на свръхнова. Когато такава звезда се върти и излъчва радиация на равни интервали, я наричаме пулсар.</p>
+<p>Има и още по-забележителни – <strong>милисекундни пулсари</strong>, които се завъртат от 6 000 до 60 000 пъти в минута!</p>
+<p>Но как един стар и забавил се пулсар може да ускори толкова? Ако той има звезда-спътник, материя от нея започва да се стича към него, образувайки акреционен диск. Тази падаща „река“ от газ предава енергия и въртящ момент, и буквално <strong>навива пулсара като космически пумпал</strong>.</p>
+<p>✨ Така от остатък на звезда се ражда един от най-прецизните космически „часовници“ във Вселената.</p>
+<p>Източник: <a href="https://scitechdaily.com/nasa-ju...">NASA / SciTechDaily</a></p>
+</section>
+
+<section id="content-ua" class="hidden">
+<p>У безмежних глибинах Всесвіту існують нейтронні зорі – надзвичайно щільні об’єкти, що залишаються після вибуху наднової. Коли така зоря обертається й випромінює радіацію через рівні проміжки часу, ми називаємо її пульсаром.</p>
+<p>Є ще дивовижніші – <strong>мілісекундні пульсари</strong>, які обертаються від 6 000 до 60 000 разів за хвилину!</p>
+<p>Але як старий і повільний пульсар може так прискоритися? Якщо в нього є зоря-супутник, речовина з неї може перетікати, утворюючи акреційний диск. Ця падаюча «ріка» газу передає енергію та момент обертання й буквально <strong>розкручує пульсар, немов космічний дзиґа</strong>.</p>
+<p>✨ Так із залишку зорі народжується один із найточніших космічних «годинників» у Всесвіті.</p>
+<p>Джерело: <a href="https://scitechdaily.com/nasa-ju...">NASA / SciTechDaily</a></p>
+</section>
+
+<script>
+(function(){
+const bg = document.getElementById('content-bg');
+const ua = document.getElementById('content-ua');
+const btns = document.querySelectorAll('button[data-lang]');
+const themeBtn = document.getElementById('themeToggle');
+const copyBtn = document.getElementById('copyBtn');
+
+btns.forEach(b=>{
+b.addEventListener('click',()=>{
+if(b.dataset.lang==='bg'){bg.classList.remove('hidden'); ua.classList.add('hidden');} 
+else {bg.classList.add('hidden'); ua.classList.remove('hidden');}
+btns.forEach(x=>x.classList.remove('active'));
+b.classList.add('active');
+});
+});
+
+themeBtn.addEventListener('click',()=>{
+document.body.classList.toggle('dark');
+});
+
+copyBtn.addEventListener('click',()=>{
+const sel = !bg.classList.contains('hidden') ? bg : ua;
+const range = document.createRange();
+range.selectNodeContents(sel);
+const selObj = window.getSelection();
+selObj.removeAllRanges();
+selObj.addRange(range);
+try{document.execCommand('copy'); selObj.removeAllRanges(); copyBtn.textContent='Готово ✓'; setTimeout(()=>copyBtn.textContent='Копирай текста',1400);} 
+catch(e){copyBtn.textContent='Копирай (ръчно)'; setTimeout(()=>copyBtn.textContent='Копирай текста',1400);}
+});
+})();
+</script>
+
+</div>
+</body>
+  </html>
